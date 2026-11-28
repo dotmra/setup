@@ -4,7 +4,7 @@ setup_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 source "$setup_dir/lib/ubuntu.sh"
 
 usage() {
-    printf '%s\n' 'Usage: bash install.sh [git] [gh] [php:8.0 ... php:8.6] [composer] [nvm] [node:VERSION] [docker] [bash]'
+    printf '%s\n' 'Usage: bash install.sh [git] [gh] [php | php:VERSION] [composer] [nvm] [node:VERSION] [docker] [bash]' 'php selects every version script in installers/php/.'
 }
 if (( $# == 0 )) || [[ $1 == --help ]]; then
     usage
@@ -17,7 +17,21 @@ node_versions=()
 for component in "$@"; do
     case "$component" in
         git|gh|composer|nvm|docker|bash) ;;
-        php:8.[0-6])
+        php)
+            found_php=0
+            for script in "$setup_dir"/installers/php/*.sh; do
+                [[ -f $script ]] || continue
+                version=${script##*/}
+                version=${version%.sh}
+                [[ $version =~ ^[0-9]+[.][0-9]+$ ]] || continue
+                found_php=1
+                [[ ${selected[php:$version]:-} ]] || php_versions+=("$version")
+                selected[php:$version]=1
+            done
+            (( found_php )) || die 'No PHP version scripts found in installers/php/.' ;;
+        php:*)
+            version=${component#php:}
+            [[ $version =~ ^[0-9]+[.][0-9]+$ && -f $setup_dir/installers/php/$version.sh ]] || die "Unsupported PHP version: $version"
             [[ ${selected[$component]:-} ]] || php_versions+=("${component#php:}") ;;
         node:*)
             [[ ${component#node:} =~ ^(v?[0-9]+([.][0-9]+){0,2}|node|lts/\*)$ ]] || die "Invalid Node version: $component"

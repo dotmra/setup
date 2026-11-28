@@ -2,6 +2,16 @@
 
 Run setup as your regular user. Select the components you need. System installers request sudo as needed.
 
+To install without cloning, run this once the repository is public and `bootstrap.sh` is available on `main`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dotmra/setup/main/bootstrap.sh | bash -s -- git gh php:8.3 composer 'node:lts/*' docker bash
+```
+
+The bootstrap requires Bash, curl, and tar. It downloads the current `main` branch into a temporary directory, runs the installer with your selected components, and removes the download on exit. Run it as your regular user so sudo and license prompts can use your terminal. Use `bash -s -- --help` after the pipe to show the available components.
+
+From an existing checkout, you can also run:
+
 ```bash
 bash install.sh git gh php:8.3 composer 'node:lts/*' docker bash
 bash installers/php/8.3.sh
@@ -10,6 +20,8 @@ bash installers/composer.sh 8.3
 ```
 
 Quote `'node:lts/*'` if your shell could expand the wildcard. Run `bash install.sh --help` for the component list. Setup stops at a failed component. Retry that component after resolving the reported error.
+
+Use `php` to select every version script named `MAJOR.MINOR.sh` directly inside `installers/php/`, or `php:8.3` to select one existing version script. Adding or removing a version script updates the selection automatically. You can combine these selections without installing a version twice. For example, `bash install.sh php composer` installs all discovered PHP versions followed by Composer. Each PHP version still requires compatible packages and SQL Server drivers for your Ubuntu release; selecting all versions stops at the first failure, just like any other selection.
 
 ## PHP and SQL Server
 
