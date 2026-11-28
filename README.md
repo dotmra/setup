@@ -15,6 +15,8 @@ Quote `'node:lts/*'` if your shell could expand the wildcard. Run `bash install.
 
 Each PHP version from 8.0 to 8.6 has its own script and extension list. PHP APT sources are supplied by the machine administrator. This repository checks the configured sources before installing PHP and leaves decisions about adding community PHP repositories to the user.
 
+The extension lists for PHP 8.0–8.4 match the original setup installer, including mcrypt on PHP 8.0 only. PHP 8.5 and 8.6 request the same common extensions where the configured APT source provides them. The installer fails its package check if any requested package is unavailable.
+
 Each installer also requires SQL Server support. The shared MSSQL installer uses the selected version's PHP build tools, installs both `sqlsrv` and `pdo_sqlsrv`, and verifies them with that version's CLI. It installs Microsoft ODBC Driver 18 if needed. Review Microsoft's license prompt when installing it. If using PHP-FPM or Apache, reload the relevant service and verify extensions in that runtime separately.
 
 The initial compatibility checks use the combinations below from the [Microsoft support matrix](https://learn.microsoft.com/en-us/sql/connect/php/microsoft-php-drivers-for-sql-server-support-matrix). These are installer gates, pending end-to-end testing. Matching PHP packages must also be available for the chosen release.
