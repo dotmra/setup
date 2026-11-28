@@ -21,7 +21,7 @@ bash installers/composer.sh 8.3
 
 Quote `'node:lts/*'` if your shell could expand the wildcard. Run `bash install.sh --help` for the component list. Setup stops at a failed component. Retry that component after resolving the reported error.
 
-Use `php` to select every version script named `MAJOR.MINOR.sh` directly inside `installers/php/`, or `php:8.3` to select one existing version script. Adding or removing a version script updates the selection automatically. You can combine these selections without installing a version twice. For example, `bash install.sh php composer` installs all discovered PHP versions followed by Composer. Each PHP version still requires compatible packages and, except for PHP 8.1 and 8.2, SQL Server drivers for your Ubuntu release. Selecting all versions stops at the first failure, just like any other selection.
+Use `php` to select every version script named `MAJOR.MINOR.sh` directly inside `installers/php/`, or `php:8.3` to select one existing version script. Adding or removing a version script updates the selection automatically. You can combine these selections without installing a version twice. For example, `bash install.sh php composer` installs all discovered PHP versions followed by Composer. Each PHP version still requires compatible packages and, for PHP 8.3 and newer, SQL Server drivers for your Ubuntu release. Selecting all versions stops at the first failure, just like any other selection.
 
 ## PHP and SQL Server
 
@@ -29,7 +29,7 @@ Each PHP version from 8.0 to 8.6 has its own script and extension list. PHP APT 
 
 The extension lists for PHP 8.0–8.4 match the original setup installer, including mcrypt on PHP 8.0 only. PHP 8.5 and 8.6 request the same common extensions where the configured APT source provides them. The installer fails its package check if any requested package is unavailable.
 
-PHP 8.1 and 8.2 install without SQL Server support. On a compatible Ubuntu release, you can add it separately with `bash installers/php/ext/mssql.sh VERSION`, for example `bash installers/php/ext/mssql.sh 8.2`. Other PHP installers still require SQL Server support during installation.
+PHP 8.0, 8.1, and 8.2 install without SQL Server support. On a compatible Ubuntu release, you can add it separately with `bash installers/php/ext/mssql.sh VERSION`, for example `bash installers/php/ext/mssql.sh 8.2`. PHP 8.3 and newer still require SQL Server support during installation.
 
 The shared MSSQL installer uses the selected version's PHP build tools, installs both `sqlsrv` and `pdo_sqlsrv`, and verifies them with that version's CLI. It installs Microsoft ODBC Driver 18 if needed. Review Microsoft's license prompt when installing it. If using PHP-FPM or Apache, reload the relevant service and verify extensions in that runtime separately.
 
