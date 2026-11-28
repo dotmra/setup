@@ -5,4 +5,4 @@ source "$installer_dir/../../lib/ubuntu.sh"
 source "$installer_dir/../../lib/php.sh"
 
 (( $# == 0 )) || die 'This installer takes no arguments.'
-install_php 8.2 amqp bcmath bz2 curl gd imap intl ldap mbstring mysql pgsql soap xml xsl zip redis mongodb sqlite3
+install_php 8.2 --without-mssql amqp bcmath bz2 curl gd imap intl ldap mbstring mysql pgsql soap xml xsl zip redis mongodb sqlite3
